@@ -267,5 +267,5 @@ This project is licensed under the MIT License.
 ---
 
 <div align="center">
-Built with ❤️ in InoTech Solutions (Pvt) Ltd Internship
+Built with ❤️ InoTech Solutions (Pvt) Ltd Internship
 </div>
