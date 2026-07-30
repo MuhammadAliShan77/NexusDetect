@@ -1,0 +1,27 @@
+artifact_path: file:C:/Users/LENOVO/.gemini/antigravity-ide/scratch/Zero-Touch-ML/mlruns/1/models/m-072525c9120c455aa2f204710b51c766/artifacts
+flavors:
+  lightgbm:
+    code: null
+    data: model.skops
+    lgb_version: 4.7.0
+    model_class: lightgbm.sklearn.LGBMClassifier
+    serialization_format: skops
+    skops_trusted_types:
+    - collections.OrderedDict
+    - lightgbm.sklearn.LGBMClassifier
+    - lightgbm.sklearn.LGBMRegressor
+    - lightgbm.basic.Booster
+  python_function:
+    data: model.skops
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.lightgbm
+    python_version: 3.14.4
+mlflow_version: 3.14.0
+model_id: m-072525c9120c455aa2f204710b51c766
+model_size_bytes: 551720
+model_uuid: m-072525c9120c455aa2f204710b51c766
+prompts: null
+run_id: 167712efd71e4938a742e780f50cd610
+utc_time_created: '2026-07-27 07:43:06.091909'

@@ -1,0 +1,24 @@
+artifact_path: file:C:/Users/LENOVO/.gemini/antigravity-ide/scratch/Zero-Touch-ML/mlruns/1/models/m-423c1eac92c24c51b3a96e16ad2b784f/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.14.4
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.0
+    skops_trusted_types:
+    - catboost.core.CatBoostClassifier
+mlflow_version: 3.14.0
+model_id: m-423c1eac92c24c51b3a96e16ad2b784f
+model_size_bytes: 179832
+model_uuid: m-423c1eac92c24c51b3a96e16ad2b784f
+prompts: null
+run_id: e56bacd0d21f4ff28c1c40bd9ec24fa7
+utc_time_created: '2026-07-27 07:43:21.334422'

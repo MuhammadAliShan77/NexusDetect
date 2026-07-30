@@ -1,0 +1,237 @@
+2026-07-27 22:37:41 | INFO     | api | Starting Zero-Touch Fraud API Server
+2026-07-27 22:37:41 | INFO     | api | Attempting to load model from URI: models:/Fraud_Detector/Production
+2026-07-27 22:37:59 | INFO     | api | Successfully loaded model from models:/Fraud_Detector/Production
+2026-07-27 22:38:20 | INFO     | api | Shutting down Fraud API Server
+2026-07-27 22:43:03 | INFO     | train | MLflow tracking initialized at: sqlite:///mlflow.db
+2026-07-27 22:43:03 | INFO     | train | Loading dataset from data\raw\fraud_data.csv
+2026-07-27 22:43:03 | INFO     | train | Split sizes -> train=6400, val=1600, test=2000 (test fraud=100, val fraud=80)
+2026-07-27 22:43:03 | INFO     | train | Original training class breakdown: {0: np.int64(6080), 1: np.int64(320)}
+2026-07-27 22:43:03 | INFO     | train | Applying SMOTE to TRAIN fold only (val/test remain untouched, real-world distribution)
+2026-07-27 22:43:03 | INFO     | train | Balanced training class breakdown: {0: np.int64(6080), 1: np.int64(6080)}
+2026-07-27 22:43:05 | INFO     | train | Training candidate model: LightGBM
+2026-07-27 22:43:13 | INFO     | train | LightGBM [VAL, pre-calibration] -> acc=0.9994 prec=1.0000 rec=0.9875 f1=0.9937 auc=1.0000 brier=0.0006 (F1-optimal threshold=0.031 -> f1=1.0000)
+2026-07-27 22:43:13 | INFO     | train | Training candidate model: CatBoost
+2026-07-27 22:43:15 | INFO     | train | CatBoost [VAL, pre-calibration] -> acc=1.0000 prec=1.0000 rec=1.0000 f1=1.0000 auc=1.0000 brier=0.0001 (F1-optimal threshold=0.825 -> f1=1.0000)
+2026-07-27 22:43:15 | INFO     | train | Challenger selected (on VALIDATION, pre-calibration): CatBoost (val F1=1.0000)
+2026-07-27 22:43:15 | INFO     | train | CatBoost [TEST, RAW pre-calibration] -> f1=0.9950 auc=1.0000 brier=0.0002
+2026-07-27 22:43:15 | INFO     | train | CatBoost [TEST, CALIBRATED @ threshold=0.7] -> acc=1.0000 prec=1.0000 rec=1.0000 f1=1.0000 auc=1.0000 brier=0.0002
+2026-07-27 22:43:15 | INFO     | train | Calibration IMPROVED Brier score (0.0002 -> 0.0002) — probabilities are more trustworthy in absolute terms.
+2026-07-27 22:54:11 | INFO     | train | MLflow tracking initialized at: sqlite:///mlflow.db
+2026-07-27 22:54:11 | INFO     | train | Loading dataset from data\raw\fraud_data.csv
+2026-07-27 22:54:11 | INFO     | train | Split sizes -> train=6400, val=1600, test=2000 (test fraud=100, val fraud=80)
+2026-07-27 22:54:11 | INFO     | train | Original training class breakdown: {0: np.int64(6080), 1: np.int64(320)}
+2026-07-27 22:54:11 | INFO     | train | Applying SMOTE to TRAIN fold only (val/test remain untouched, real-world distribution)
+2026-07-27 22:54:11 | INFO     | train | Balanced training class breakdown: {0: np.int64(6080), 1: np.int64(6080)}
+2026-07-27 22:54:13 | INFO     | train | Training candidate model: LightGBM
+2026-07-27 22:54:17 | INFO     | train | LightGBM [VAL, pre-calibration] -> acc=0.9994 prec=1.0000 rec=0.9875 f1=0.9937 auc=1.0000 brier=0.0006 (F1-optimal threshold=0.031 -> f1=1.0000)
+2026-07-27 22:54:17 | INFO     | train | Training candidate model: CatBoost
+2026-07-27 22:54:18 | INFO     | train | CatBoost [VAL, pre-calibration] -> acc=1.0000 prec=1.0000 rec=1.0000 f1=1.0000 auc=1.0000 brier=0.0001 (F1-optimal threshold=0.825 -> f1=1.0000)
+2026-07-27 22:54:18 | INFO     | train | Challenger selected (on VALIDATION, pre-calibration): CatBoost (val F1=1.0000)
+2026-07-27 22:54:18 | INFO     | train | CatBoost [TEST, RAW pre-calibration] -> f1=0.9950 auc=1.0000 brier=0.0002
+2026-07-27 22:54:18 | INFO     | train | CatBoost [TEST, CALIBRATED @ threshold=0.7] -> acc=1.0000 prec=1.0000 rec=1.0000 f1=1.0000 auc=1.0000 brier=0.0002
+2026-07-27 22:54:18 | INFO     | train | Calibration IMPROVED Brier score (0.0002 -> 0.0002) — probabilities are more trustworthy in absolute terms.
+2026-07-27 22:54:31 | INFO     | train | Evaluating current Production model (if any) on this run's test fold for the promotion gate...
+2026-07-27 22:54:35 | INFO     | train | Current Production model scored on THIS run's test fold: {'accuracy': 1.0, 'precision': 1.0, 'recall': 1.0, 'f1_score': 1.0, 'roc_auc': 1.0, 'brier_score': 0.0}
+2026-07-27 22:54:35 | INFO     | train | Promotion gate decision: HOLD — Challenger did NOT clear promotion thresholds (ΔF1=+0.0000, need ≥0.01; ΔAUC=+0.0000, need ≥0.005). Keeping current Production model.
+2026-07-27 22:54:35 | INFO     | train | Registered 'Fraud_Detector' version 3 (NOT promoted)
+2026-07-27 22:54:35 | INFO     | train | Challenger registered but NOT promoted — current Production model continues serving live traffic unchanged. Re-run training with a stronger candidate, or override manually via MlflowClient if you are certain the gate should be bypassed.
+2026-07-27 22:54:35 | INFO     | train | Zero-Touch training & registration pipeline complete
+2026-07-27 22:54:35 | INFO     | train | REMINDER: config.settings.RISK_THRESHOLD_HIGH/MEDIUM are currently 0.7/0.35. These were chosen independently of this run's F1-optimal threshold — compare the logged val_f1_optimal_threshold against them before assuming they're well-calibrated for prod.
+2026-07-27 22:55:57 | INFO     | api | Starting Zero-Touch Fraud API Server
+2026-07-27 22:55:57 | INFO     | api | Attempting to load model from URI: models:/Fraud_Detector/Production
+2026-07-27 22:56:09 | INFO     | api | Successfully loaded model from models:/Fraud_Detector/Production
+2026-07-27 22:57:04 | INFO     | frontend | Frontend starting, API_BASE=http://127.0.0.1:8000
+2026-07-28 09:45:58 | INFO     | train | MLflow tracking initialized at: sqlite:///mlflow.db
+2026-07-28 09:45:58 | INFO     | train | Loading dataset from data\raw\fraud_data.csv
+2026-07-28 09:45:59 | INFO     | train | Split sizes -> train=6400, val=1600, test=2000 (test fraud=100, val fraud=80)
+2026-07-28 09:45:59 | INFO     | train | Original training class breakdown: {0: np.int64(6080), 1: np.int64(320)}
+2026-07-28 09:45:59 | INFO     | train | Applying SMOTE to TRAIN fold only (val/test remain untouched, real-world distribution)
+2026-07-28 09:45:59 | INFO     | train | Balanced training class breakdown: {0: np.int64(6080), 1: np.int64(6080)}
+2026-07-28 09:45:59 | INFO     | train | Training candidate model: LightGBM
+2026-07-28 09:46:02 | INFO     | train | LightGBM [VAL, pre-calibration] -> acc=0.9994 prec=1.0000 rec=0.9875 f1=0.9937 auc=1.0000 brier=0.0006 (F1-optimal threshold=0.031 -> f1=1.0000)
+2026-07-28 09:46:02 | INFO     | train | Training candidate model: CatBoost
+2026-07-28 09:46:03 | INFO     | train | CatBoost [VAL, pre-calibration] -> acc=1.0000 prec=1.0000 rec=1.0000 f1=1.0000 auc=1.0000 brier=0.0001 (F1-optimal threshold=0.825 -> f1=1.0000)
+2026-07-28 09:46:03 | INFO     | train | Challenger selected (on VALIDATION, pre-calibration): CatBoost (val F1=1.0000)
+2026-07-28 09:46:03 | INFO     | train | CatBoost [TEST, RAW pre-calibration] -> f1=0.9950 auc=1.0000 brier=0.0002
+2026-07-28 09:46:03 | INFO     | train | CatBoost [TEST, CALIBRATED @ threshold=0.7] -> acc=1.0000 prec=1.0000 rec=1.0000 f1=1.0000 auc=1.0000 brier=0.0002
+2026-07-28 09:46:03 | INFO     | train | Calibration IMPROVED Brier score (0.0002 -> 0.0002) — probabilities are more trustworthy in absolute terms.
+2026-07-28 09:46:14 | INFO     | train | Evaluating current Production model (if any) on this run's test fold for the promotion gate...
+2026-07-28 09:46:17 | INFO     | train | Current Production model scored on THIS run's test fold: {'accuracy': 1.0, 'precision': 1.0, 'recall': 1.0, 'f1_score': 1.0, 'roc_auc': 1.0, 'brier_score': 0.0}
+2026-07-28 09:46:17 | INFO     | train | Promotion gate decision: HOLD — Challenger did NOT clear promotion thresholds (ΔF1=+0.0000, need ≥0.01; ΔAUC=+0.0000, need ≥0.005). Keeping current Production model.
+2026-07-28 09:46:17 | INFO     | train | Registered 'Fraud_Detector' version 4 (NOT promoted)
+2026-07-28 09:46:17 | INFO     | train | Challenger registered but NOT promoted — current Production model continues serving live traffic unchanged. Re-run training with a stronger candidate, or override manually via MlflowClient if you are certain the gate should be bypassed.
+2026-07-28 09:46:17 | INFO     | train | Zero-Touch training & registration pipeline complete
+2026-07-28 09:46:17 | INFO     | train | REMINDER: config.settings.RISK_THRESHOLD_HIGH/MEDIUM are currently 0.7/0.35. These were chosen independently of this run's F1-optimal threshold — compare the logged val_f1_optimal_threshold against them before assuming they're well-calibrated for prod.
+2026-07-28 09:46:31 | INFO     | api | Starting Zero-Touch Fraud API Server
+2026-07-28 09:46:31 | INFO     | api | Attempting to load model from URI: models:/Fraud_Detector/Production
+2026-07-28 09:46:41 | INFO     | api | Successfully loaded model from models:/Fraud_Detector/Production
+2026-07-28 09:47:06 | INFO     | api | Starting Zero-Touch Fraud API Server
+2026-07-28 09:47:06 | INFO     | api | Attempting to load model from URI: models:/Fraud_Detector/Production
+2026-07-28 09:47:22 | INFO     | api | Successfully loaded model from models:/Fraud_Detector/Production
+2026-07-28 09:47:25 | INFO     | api | Shutting down Fraud API Server
+2026-07-28 09:49:45 | INFO     | train | MLflow tracking initialized at: sqlite:///mlflow.db
+2026-07-28 09:49:45 | INFO     | train | Loading dataset from data\raw\fraud_data.csv
+2026-07-28 09:49:45 | INFO     | train | Split sizes -> train=6400, val=1600, test=2000 (test fraud=100, val fraud=80)
+2026-07-28 09:49:45 | INFO     | train | Original training class breakdown: {0: np.int64(6080), 1: np.int64(320)}
+2026-07-28 09:49:45 | INFO     | train | Applying SMOTE to TRAIN fold only (val/test remain untouched, real-world distribution)
+2026-07-28 09:49:45 | INFO     | train | Balanced training class breakdown: {0: np.int64(6080), 1: np.int64(6080)}
+2026-07-28 09:49:45 | INFO     | train | Training candidate model: LightGBM
+2026-07-28 09:49:47 | INFO     | train | LightGBM [VAL, pre-calibration] -> acc=0.9994 prec=1.0000 rec=0.9875 f1=0.9937 auc=1.0000 brier=0.0006 (F1-optimal threshold=0.031 -> f1=1.0000)
+2026-07-28 09:49:47 | INFO     | train | Training candidate model: CatBoost
+2026-07-28 09:49:48 | INFO     | train | CatBoost [VAL, pre-calibration] -> acc=1.0000 prec=1.0000 rec=1.0000 f1=1.0000 auc=1.0000 brier=0.0001 (F1-optimal threshold=0.825 -> f1=1.0000)
+2026-07-28 09:49:48 | INFO     | train | Challenger selected (on VALIDATION, pre-calibration): CatBoost (val F1=1.0000)
+2026-07-28 09:49:49 | INFO     | train | CatBoost [TEST, RAW pre-calibration] -> f1=0.9950 auc=1.0000 brier=0.0002
+2026-07-28 09:49:49 | INFO     | train | CatBoost [TEST, CALIBRATED @ threshold=0.7] -> acc=1.0000 prec=1.0000 rec=1.0000 f1=1.0000 auc=1.0000 brier=0.0002
+2026-07-28 09:49:49 | INFO     | train | Calibration IMPROVED Brier score (0.0002 -> 0.0002) — probabilities are more trustworthy in absolute terms.
+2026-07-28 09:49:54 | INFO     | train | Evaluating current Production model (if any) on this run's test fold for the promotion gate...
+2026-07-28 09:49:56 | INFO     | train | Current Production model scored on THIS run's test fold: {'accuracy': 1.0, 'precision': 1.0, 'recall': 1.0, 'f1_score': 1.0, 'roc_auc': 1.0, 'brier_score': 0.0}
+2026-07-28 09:49:56 | INFO     | train | Promotion gate decision: HOLD — Challenger did NOT clear promotion thresholds (ΔF1=+0.0000, need ≥0.01; ΔAUC=+0.0000, need ≥0.005). Keeping current Production model.
+2026-07-28 09:49:57 | INFO     | train | Registered 'Fraud_Detector' version 5 (NOT promoted)
+2026-07-28 09:49:57 | INFO     | train | Challenger registered but NOT promoted — current Production model continues serving live traffic unchanged. Re-run training with a stronger candidate, or override manually via MlflowClient if you are certain the gate should be bypassed.
+2026-07-28 09:49:57 | INFO     | train | Zero-Touch training & registration pipeline complete
+2026-07-28 09:49:57 | INFO     | train | REMINDER: config.settings.RISK_THRESHOLD_HIGH/MEDIUM are currently 0.7/0.35. These were chosen independently of this run's F1-optimal threshold — compare the logged val_f1_optimal_threshold against them before assuming they're well-calibrated for prod.
+2026-07-28 09:50:37 | INFO     | api | Starting Zero-Touch Fraud API Server
+2026-07-28 09:50:37 | INFO     | api | Attempting to load model from URI: models:/Fraud_Detector/Production
+2026-07-28 09:50:51 | INFO     | api | Successfully loaded model from models:/Fraud_Detector/Production
+2026-07-28 09:53:25 | INFO     | api | Shutting down Fraud API Server
+2026-07-28 09:53:29 | INFO     | api | Starting Zero-Touch Fraud API Server
+2026-07-28 09:53:29 | INFO     | api | Attempting to load model from URI: models:/Fraud_Detector/Production
+2026-07-28 09:53:43 | INFO     | api | Successfully loaded model from models:/Fraud_Detector/Production
+2026-07-28 09:53:43 | INFO     | api | Shutting down Fraud API Server
+2026-07-28 09:53:59 | INFO     | api.main | Starting Zero-Touch Fraud API...
+2026-07-28 09:53:59 | INFO     | api.main | Attempting model load from: models:/Fraud_Detector@Production
+2026-07-28 10:13:40 | INFO     | train | MLflow tracking initialized at: sqlite:///mlflow.db
+2026-07-28 10:13:40 | INFO     | train | Loading dataset from data\raw\fraud_data.csv
+2026-07-28 10:13:40 | INFO     | train | Split sizes -> train=6400, val=1600, test=2000 (test fraud=100, val fraud=80)
+2026-07-28 10:13:40 | INFO     | train | Original training class breakdown: {0: np.int64(6080), 1: np.int64(320)}
+2026-07-28 10:13:40 | INFO     | train | Applying SMOTE to TRAIN fold only (val/test remain untouched, real-world distribution)
+2026-07-28 10:13:40 | INFO     | train | Balanced training class breakdown: {0: np.int64(6080), 1: np.int64(6080)}
+2026-07-28 10:13:40 | INFO     | train | Training candidate model: LightGBM
+2026-07-28 10:13:42 | INFO     | train | LightGBM [VAL, pre-calibration] -> acc=0.9994 prec=1.0000 rec=0.9875 f1=0.9937 auc=1.0000 brier=0.0006 (F1-optimal threshold=0.031 -> f1=1.0000)
+2026-07-28 10:13:42 | INFO     | train | Training candidate model: CatBoost
+2026-07-28 10:13:43 | INFO     | train | CatBoost [VAL, pre-calibration] -> acc=1.0000 prec=1.0000 rec=1.0000 f1=1.0000 auc=1.0000 brier=0.0001 (F1-optimal threshold=0.825 -> f1=1.0000)
+2026-07-28 10:13:43 | INFO     | train | Challenger selected (on VALIDATION, pre-calibration): CatBoost (val F1=1.0000)
+2026-07-28 10:13:43 | INFO     | train | CatBoost [TEST, RAW pre-calibration] -> f1=0.9950 auc=1.0000 brier=0.0002
+2026-07-28 10:13:43 | INFO     | train | CatBoost [TEST, CALIBRATED @ threshold=0.7] -> acc=1.0000 prec=1.0000 rec=1.0000 f1=1.0000 auc=1.0000 brier=0.0002
+2026-07-28 10:13:43 | INFO     | train | Calibration IMPROVED Brier score (0.0002 -> 0.0002) — probabilities are more trustworthy in absolute terms.
+2026-07-28 10:13:49 | INFO     | train | Evaluating current Production model (if any) on this run's test fold for the promotion gate...
+2026-07-28 10:13:51 | INFO     | train | Current Production model scored on THIS run's test fold: {'accuracy': 1.0, 'precision': 1.0, 'recall': 1.0, 'f1_score': 1.0, 'roc_auc': 1.0, 'brier_score': 0.0}
+2026-07-28 10:13:51 | INFO     | train | Promotion gate decision: HOLD — Challenger did NOT clear promotion thresholds (ΔF1=+0.0000, need ≥0.01; ΔAUC=+0.0000, need ≥0.005). Keeping current Production model.
+2026-07-28 10:13:51 | INFO     | train | Registered 'Fraud_Detector' version 6 (NOT promoted)
+2026-07-28 10:13:51 | INFO     | train | Challenger registered but NOT promoted — current Production model continues serving live traffic unchanged. Re-run training with a stronger candidate, or override manually via MlflowClient if you are certain the gate should be bypassed.
+2026-07-28 10:13:51 | INFO     | train | Zero-Touch training & registration pipeline complete
+2026-07-28 10:13:51 | INFO     | train | REMINDER: config.settings.RISK_THRESHOLD_HIGH/MEDIUM are currently 0.7/0.35. These were chosen independently of this run's F1-optimal threshold — compare the logged val_f1_optimal_threshold against them before assuming they're well-calibrated for prod.
+2026-07-28 10:14:50 | INFO     | api | Starting Zero-Touch Fraud API Server
+2026-07-28 10:14:50 | INFO     | api | Attempting to load model from URI: models:/Fraud_Detector/Production
+2026-07-28 10:15:01 | INFO     | api | Successfully loaded model from models:/Fraud_Detector/Production
+2026-07-28 10:21:48 | INFO     | api | Shutting down Fraud API Server
+2026-07-28 10:21:52 | INFO     | api | Starting Zero-Touch Fraud API Server
+2026-07-28 10:21:52 | INFO     | api | Attempting to load model from URI: models:/Fraud_Detector/Production
+2026-07-28 10:22:05 | INFO     | api | Successfully loaded model from models:/Fraud_Detector/Production
+2026-07-28 10:22:07 | INFO     | __main__ | Frontend targeting API: http://127.0.0.1:8000
+2026-07-28 10:22:49 | INFO     | __main__ | Predict request | {'amount': 28.5, 'location_distance': 1000.0, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.17, 'transaction_velocity': 358}
+2026-07-28 10:22:49 | INFO     | __main__ | Result | proba=0.9171 | risk=HIGH
+2026-07-28 10:23:13 | INFO     | __main__ | Predict request | {'amount': 28.5, 'location_distance': 1.2, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:23:13 | INFO     | __main__ | Result | proba=0.0006 | risk=LOW
+2026-07-28 10:23:17 | INFO     | __main__ | Predict request | {'amount': 1850.0, 'location_distance': 480.5, 'time_of_day': 3.2, 'user_age': 29, 'device_trust_score': 0.08, 'transaction_velocity': 9}
+2026-07-28 10:23:17 | INFO     | __main__ | Result | proba=0.9993 | risk=HIGH
+2026-07-28 10:35:16 | INFO     | __main__ | Predict request | {'amount': 1850.0, 'location_distance': 857.0, 'time_of_day': 3.2, 'user_age': 29, 'device_trust_score': 0.08, 'transaction_velocity': 183}
+2026-07-28 10:35:16 | INFO     | __main__ | Result | proba=0.9991 | risk=HIGH
+2026-07-28 10:35:22 | INFO     | __main__ | Predict request | {'amount': 28.5, 'location_distance': 1.2, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:35:22 | INFO     | __main__ | Result | proba=0.0006 | risk=LOW
+2026-07-28 10:40:05 | INFO     | __main__ | Predict request | {'amount': 28.5, 'location_distance': 519.5, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:40:05 | INFO     | __main__ | Result | proba=0.0741 | risk=LOW
+2026-07-28 10:40:14 | INFO     | __main__ | Predict request | {'amount': 28.5, 'location_distance': 519.5, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.49, 'transaction_velocity': 2}
+2026-07-28 10:40:14 | INFO     | __main__ | Result | proba=0.4047 | risk=MEDIUM
+2026-07-28 10:40:20 | INFO     | __main__ | Predict request | {'amount': 28.5, 'location_distance': 519.5, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.2, 'transaction_velocity': 2}
+2026-07-28 10:40:20 | INFO     | __main__ | Result | proba=0.8692 | risk=HIGH
+2026-07-28 10:40:42 | INFO     | __main__ | Predict request | {'amount': 10000000.0, 'location_distance': 921.5, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.2, 'transaction_velocity': 2}
+2026-07-28 10:40:42 | WARNING  | __main__ | API Error 422: [{'type': 'less_than', 'loc': ['body', 'amount'], 'msg': 'Input should be less than 1000000', 'input': 10000000.0, 'ctx': {'lt': 1000000.0}}]
+2026-07-28 10:40:54 | INFO     | __main__ | Predict request | {'amount': 1e+89, 'location_distance': 921.5, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.2, 'transaction_velocity': 2}
+2026-07-28 10:40:54 | WARNING  | __main__ | API Error 422: [{'type': 'less_than', 'loc': ['body', 'amount'], 'msg': 'Input should be less than 1000000', 'input': 1e+89, 'ctx': {'lt': 1000000.0}}]
+2026-07-28 10:41:22 | INFO     | __main__ | Predict request | {'amount': 38.44, 'location_distance': 1.2, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:41:22 | INFO     | __main__ | Result | proba=0.0006 | risk=LOW
+2026-07-28 10:41:37 | INFO     | __main__ | Predict request | {'amount': 567543.0, 'location_distance': 1.2, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:41:37 | INFO     | __main__ | Result | proba=0.0324 | risk=LOW
+2026-07-28 10:41:53 | INFO     | __main__ | Predict request | {'amount': 5.675437889977666e+16, 'location_distance': 1.2, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:41:53 | WARNING  | __main__ | API Error 422: [{'type': 'less_than', 'loc': ['body', 'amount'], 'msg': 'Input should be less than 1000000', 'input': 5.675437889977666e+16, 'ctx': {'lt': 1000000.0}}]
+2026-07-28 10:41:59 | INFO     | __main__ | Predict request | {'amount': 567543788997.0, 'location_distance': 1.2, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:41:59 | WARNING  | __main__ | API Error 422: [{'type': 'less_than', 'loc': ['body', 'amount'], 'msg': 'Input should be less than 1000000', 'input': 567543788997.0, 'ctx': {'lt': 1000000.0}}]
+2026-07-28 10:42:05 | INFO     | __main__ | Predict request | {'amount': 5675437.0, 'location_distance': 1.2, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:42:05 | WARNING  | __main__ | API Error 422: [{'type': 'less_than', 'loc': ['body', 'amount'], 'msg': 'Input should be less than 1000000', 'input': 5675437.0, 'ctx': {'lt': 1000000.0}}]
+2026-07-28 10:42:10 | INFO     | __main__ | Predict request | {'amount': 5675.0, 'location_distance': 1.2, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:42:10 | INFO     | __main__ | Result | proba=0.0324 | risk=LOW
+2026-07-28 10:42:14 | INFO     | __main__ | Predict request | {'amount': 56750.0, 'location_distance': 1.2, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:42:14 | INFO     | __main__ | Result | proba=0.0324 | risk=LOW
+2026-07-28 10:42:20 | INFO     | __main__ | Predict request | {'amount': 567500.0, 'location_distance': 1.2, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:42:20 | INFO     | __main__ | Result | proba=0.0324 | risk=LOW
+2026-07-28 10:42:21 | INFO     | __main__ | Predict request | {'amount': 567500.0, 'location_distance': 1.2, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:42:21 | INFO     | __main__ | Result | proba=0.0324 | risk=LOW
+2026-07-28 10:45:19 | INFO     | __main__ | Predict request | {'amount': 1000.0, 'location_distance': 1.2, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:45:19 | INFO     | __main__ | Result | proba=0.0305 | risk=LOW
+2026-07-28 10:45:23 | INFO     | __main__ | Predict request | {'amount': 10000.0, 'location_distance': 1.2, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:45:23 | INFO     | __main__ | Result | proba=0.0324 | risk=LOW
+2026-07-28 10:45:28 | INFO     | __main__ | Predict request | {'amount': 100000.0, 'location_distance': 1.2, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:45:28 | INFO     | __main__ | Result | proba=0.0324 | risk=LOW
+2026-07-28 10:45:33 | INFO     | __main__ | Predict request | {'amount': 1000000.0, 'location_distance': 1.2, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:45:33 | WARNING  | __main__ | API Error 422: [{'type': 'less_than', 'loc': ['body', 'amount'], 'msg': 'Input should be less than 1000000', 'input': 1000000.0, 'ctx': {'lt': 1000000.0}}]
+2026-07-28 10:46:18 | INFO     | __main__ | Predict request | {'amount': 10000.0, 'location_distance': 1.2, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:46:18 | INFO     | __main__ | Result | proba=0.0324 | risk=LOW
+2026-07-28 10:54:43 | INFO     | __main__ | Predict request | {'amount': 1000.0, 'location_distance': 1.2, 'time_of_day': 20.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:54:43 | INFO     | __main__ | Result | proba=0.0335 | risk=LOW
+2026-07-28 10:54:47 | INFO     | __main__ | Predict request | {'amount': 1000.0, 'location_distance': 1.2, 'time_of_day': 24.0, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:54:47 | WARNING  | __main__ | API Error 422: [{'type': 'less_than', 'loc': ['body', 'time_of_day'], 'msg': 'Input should be less than 24', 'input': 24.0, 'ctx': {'lt': 24.0}}]
+2026-07-28 10:55:02 | INFO     | __main__ | Predict request | {'amount': 1000.0, 'location_distance': 421.0, 'time_of_day': 24.0, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:55:02 | WARNING  | __main__ | API Error 422: [{'type': 'less_than', 'loc': ['body', 'time_of_day'], 'msg': 'Input should be less than 24', 'input': 24.0, 'ctx': {'lt': 24.0}}]
+2026-07-28 10:55:06 | INFO     | __main__ | Predict request | {'amount': 1000.0, 'location_distance': 714.0, 'time_of_day': 24.0, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:55:06 | WARNING  | __main__ | API Error 422: [{'type': 'less_than', 'loc': ['body', 'time_of_day'], 'msg': 'Input should be less than 24', 'input': 24.0, 'ctx': {'lt': 24.0}}]
+2026-07-28 10:55:12 | INFO     | __main__ | Predict request | {'amount': 1000.0, 'location_distance': 714.0, 'time_of_day': 24.0, 'user_age': 53, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 10:55:12 | WARNING  | __main__ | API Error 422: [{'type': 'less_than', 'loc': ['body', 'time_of_day'], 'msg': 'Input should be less than 24', 'input': 24.0, 'ctx': {'lt': 24.0}}]
+2026-07-28 10:55:20 | INFO     | __main__ | Predict request | {'amount': 1000.0, 'location_distance': 714.0, 'time_of_day': 24.0, 'user_age': 53, 'device_trust_score': 0.21, 'transaction_velocity': 2}
+2026-07-28 10:55:20 | WARNING  | __main__ | API Error 422: [{'type': 'less_than', 'loc': ['body', 'time_of_day'], 'msg': 'Input should be less than 24', 'input': 24.0, 'ctx': {'lt': 24.0}}]
+2026-07-28 10:55:25 | INFO     | __main__ | Predict request | {'amount': 1000.0, 'location_distance': 714.0, 'time_of_day': 24.0, 'user_age': 53, 'device_trust_score': 0.21, 'transaction_velocity': 413}
+2026-07-28 10:55:26 | WARNING  | __main__ | API Error 422: [{'type': 'less_than', 'loc': ['body', 'time_of_day'], 'msg': 'Input should be less than 24', 'input': 24.0, 'ctx': {'lt': 24.0}}]
+2026-07-28 10:55:31 | INFO     | __main__ | Predict request | {'amount': 1000.0, 'location_distance': 714.0, 'time_of_day': 16.1, 'user_age': 53, 'device_trust_score': 0.21, 'transaction_velocity': 413}
+2026-07-28 10:55:31 | INFO     | __main__ | Result | proba=0.9991 | risk=HIGH
+2026-07-28 10:55:46 | INFO     | __main__ | Predict request | {'amount': 1000.0, 'location_distance': 714.0, 'time_of_day': 22.6, 'user_age': 53, 'device_trust_score': 0.21, 'transaction_velocity': 413}
+2026-07-28 10:55:46 | INFO     | __main__ | Result | proba=0.9990 | risk=HIGH
+2026-07-28 10:55:53 | INFO     | __main__ | Predict request | {'amount': 1000.0, 'location_distance': 643.0, 'time_of_day': 22.6, 'user_age': 53, 'device_trust_score': 0.52, 'transaction_velocity': 413}
+2026-07-28 10:55:53 | INFO     | __main__ | Result | proba=0.9960 | risk=HIGH
+2026-07-28 10:56:00 | INFO     | __main__ | Predict request | {'amount': 1000.0, 'location_distance': 643.0, 'time_of_day': 22.6, 'user_age': 53, 'device_trust_score': 0.01, 'transaction_velocity': 413}
+2026-07-28 10:56:00 | INFO     | __main__ | Result | proba=0.9990 | risk=HIGH
+2026-07-28 10:56:06 | INFO     | __main__ | Predict request | {'amount': 1000.0, 'location_distance': 643.0, 'time_of_day': 22.6, 'user_age': 53, 'device_trust_score': 1.0, 'transaction_velocity': 413}
+2026-07-28 10:56:06 | INFO     | __main__ | Result | proba=0.9490 | risk=HIGH
+2026-07-28 10:56:17 | INFO     | __main__ | Predict request | {'amount': 1000.0, 'location_distance': 643.0, 'time_of_day': 22.6, 'user_age': 53, 'device_trust_score': 1.0, 'transaction_velocity': 157}
+2026-07-28 10:56:17 | INFO     | __main__ | Result | proba=0.9490 | risk=HIGH
+2026-07-28 10:56:20 | INFO     | __main__ | Predict request | {'amount': 1000.0, 'location_distance': 643.0, 'time_of_day': 22.6, 'user_age': 53, 'device_trust_score': 1.0, 'transaction_velocity': 500}
+2026-07-28 10:56:20 | INFO     | __main__ | Result | proba=0.9490 | risk=HIGH
+2026-07-28 10:56:28 | INFO     | __main__ | Predict request | {'amount': 1000.0, 'location_distance': 643.0, 'time_of_day': 22.6, 'user_age': 53, 'device_trust_score': 0.0, 'transaction_velocity': 124}
+2026-07-28 10:56:28 | INFO     | __main__ | Result | proba=0.9990 | risk=HIGH
+2026-07-28 11:17:13 | INFO     | __main__ | Predict request | {'amount': 28.5, 'location_distance': 1.2, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 11:17:13 | INFO     | __main__ | Result | proba=0.0006 | risk=LOW
+2026-07-28 11:22:19 | INFO     | __main__ | Predict request | {'amount': 28.5, 'location_distance': 1.2, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 11:22:19 | INFO     | __main__ | Result | proba=0.0006 | risk=LOW
+2026-07-28 11:22:24 | INFO     | __main__ | Predict request | {'amount': 1850.0, 'location_distance': 480.5, 'time_of_day': 3.2, 'user_age': 29, 'device_trust_score': 0.08, 'transaction_velocity': 9}
+2026-07-28 11:22:24 | INFO     | __main__ | Result | proba=0.9993 | risk=HIGH
+2026-07-28 12:24:16 | INFO     | __main__ | Predict request | {'amount': 1850.0, 'location_distance': 480.5, 'time_of_day': 3.2, 'user_age': 29, 'device_trust_score': 0.08, 'transaction_velocity': 9}
+2026-07-28 12:24:16 | INFO     | __main__ | Result | proba=0.9993 | risk=HIGH
+2026-07-28 12:24:20 | INFO     | __main__ | Predict request | {'amount': 28.5, 'location_distance': 1.2, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 12:24:20 | INFO     | __main__ | Result | proba=0.0006 | risk=LOW
+2026-07-28 12:45:24 | INFO     | __main__ | Predict request | {'amount': 28.5, 'location_distance': 405.5, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 12:45:24 | INFO     | __main__ | Result | proba=0.0661 | risk=LOW
+2026-07-28 12:45:27 | INFO     | __main__ | Predict request | {'amount': 28.5, 'location_distance': 502.5, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 12:45:27 | INFO     | __main__ | Result | proba=0.0741 | risk=LOW
+2026-07-28 12:45:31 | INFO     | __main__ | Predict request | {'amount': 28.5, 'location_distance': 669.0, 'time_of_day': 14.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 12:45:31 | INFO     | __main__ | Result | proba=0.0759 | risk=LOW
+2026-07-28 12:45:38 | INFO     | __main__ | Predict request | {'amount': 28.5, 'location_distance': 1000.0, 'time_of_day': 2.5, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 12:45:38 | INFO     | __main__ | Result | proba=0.0899 | risk=LOW
+2026-07-28 12:45:42 | INFO     | __main__ | Predict request | {'amount': 28.5, 'location_distance': 1000.0, 'time_of_day': 6.4, 'user_age': 42, 'device_trust_score': 0.95, 'transaction_velocity': 2}
+2026-07-28 12:45:42 | INFO     | __main__ | Result | proba=0.0870 | risk=LOW
+2026-07-28 12:45:55 | INFO     | __main__ | Predict request | {'amount': 28.5, 'location_distance': 1000.0, 'time_of_day': 1.9, 'user_age': 26, 'device_trust_score': 0.5, 'transaction_velocity': 2}
+2026-07-28 12:45:55 | INFO     | __main__ | Result | proba=0.3908 | risk=MEDIUM
+2026-07-28 13:16:10 | INFO     | __main__ | Predict request | {'amount': 28.5, 'location_distance': 888.0, 'time_of_day': 1.9, 'user_age': 26, 'device_trust_score': 0.5, 'transaction_velocity': 2}
+2026-07-28 13:16:10 | INFO     | __main__ | Result | proba=0.3908 | risk=MEDIUM
+2026-07-28 13:16:17 | INFO     | __main__ | Predict request | {'amount': 28.5, 'location_distance': 888.0, 'time_of_day': 0.8, 'user_age': 26, 'device_trust_score': 0.5, 'transaction_velocity': 2}
+2026-07-28 13:16:17 | INFO     | __main__ | Result | proba=0.3908 | risk=MEDIUM
+2026-07-28 13:16:26 | INFO     | __main__ | Predict request | {'amount': 28.5, 'location_distance': 888.0, 'time_of_day': 0.8, 'user_age': 26, 'device_trust_score': 0.5, 'transaction_velocity': 118}
+2026-07-28 13:16:26 | INFO     | __main__ | Result | proba=0.7233 | risk=HIGH
